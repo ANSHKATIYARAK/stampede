@@ -106,12 +106,12 @@ async function poll() {
   setTimeout(poll, 450);
 }
 
-const oops = e => say(e instanceof TypeError ? "Can’t reach the game. Check you’re on the same Wi-Fi." : e.message);
+const oops = e => say(e instanceof TypeError ? solo ? "Can’t reach the game. Check your connection and try again." : "Can’t reach the game. Check you’re on the same Wi-Fi." : e.message);
 $("join").onsubmit = e => { e.preventDefault(); api(solo ? "/api/solo" : "/api/join", { name: $("name").value }).then(d => { keep(d.k); say(""); }, oops); };
 for (const [id, side] of [["buy", "BUY"], ["sell", "SELL"]]) $(id).onclick = () => { $(id).className = "sent"; api("/api/order", { k, side, tip: D.tip }).catch(() => say("That order didn’t go through. Try again.")); };
 for (const n of [1, 2]) $("p" + n).onclick = () => { D.guess = n; draw(); api("/api/guess", { k, market: n }).catch(oops); };
 $("next").onclick = () => { if (D.phase == "reveal") { keep(null); drawn = null; $("next").hidden = true; api("/api/solo", {}).then(d => keep(d.k), oops); } else api("/api/next", { k }).catch(oops); };
-if (solo) { set("jt", "Practise alone"); set("jp", "Play both markets with 40 simulated traders. Nothing from a practice game is saved."); $("name").hidden = true; set("jb", "Start"); document.querySelector("#join .small").hidden = true; }
+if (solo) { set("jt", "Play Stampede alone"); set("jp", "Trade two short markets with tips from an AI adviser. In one of them, everyone secretly gets the same tips. Can you tell which? You play with 40 simulated traders, and nothing is saved."); $("join").append(el("p", {}, el("a", { href: "/evidence", textContent: "Or go straight to the evidence" }))); $("name").hidden = true; set("jb", "Start"); document.querySelector("#join .small").hidden = true; }
 if (!k) see("join");
 poll();
 </script>

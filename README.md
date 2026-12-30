@@ -27,6 +27,9 @@ Options: `--tick 0.6` for 36-second markets, `--port 8200` if the port is taken.
 | `/solo` | Anyone | Practise alone. Nothing is saved |
 | `/evidence` | Anyone | Try a market yourself, all results, the real-AI test |
 
+**Web version:** `python -m stampede.server --online --port 8100` serves only `/solo` and `/evidence`, so anyone can try Stampede from a
+link. The live game with phones and a big screen still runs from a laptop in the room. `render.yaml` holds the settings for hosting it on Render.
+
 ## What we found
 **In simulation (1,000 markets, each run with different advisers and with one):**
 
@@ -40,7 +43,7 @@ single game can go the other way. We changed the settings 22 ways. One adviser w
 75-94% of pairs.
 
 **With real AI models:** we gave four models across two companies — Claude Haiku 5.5, Sonnet 5.6, Opus 5.6 (Anthropic)
-and Google Gemini — the same 24 market moments, six times each. The same model repeated its own tip 75-92% of the time,
+and Google Gemini (Gemini Neon, medium, as named in Antigravity) — the same 24 market moments, six times each. The same model repeated its own tip 75-92% of the time,
 and two different models matched 68-85% of the time (including 85% between Google Gemini and Claude Opus/Haiku). Our
 rule-based "different" advisers match 48% of the time.
 
@@ -90,6 +93,7 @@ into a new chat, save the reply as `results/ai_raw/gemini__A1.txt` (and so on), 
 ## Privacy
 Names stay in memory on the host computer and are gone when the game closes. `decisions.csv` keeps tips and outcomes under player
 numbers. `saved_game.json` keeps the last game's prices and totals for replay. No accounts, no real money, nothing sent online.
+The web version asks for no name and saves no games.
 
 ## AI assistance
 Built with Claude (Anthropic) and audited/extended with Google Antigravity (Gemini): code, tests, text and design. The AI answers in `results/ai_raw` were collected through Claude Code (Anthropic) and Antigravity (Google Gemini).

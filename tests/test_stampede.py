@@ -143,3 +143,17 @@ def test_second_game_cannot_share_the_port():
     try:
         with pytest.raises(OSError): Server(("127.0.0.1", s1.server_port), handler(Game(log=None)))
     finally: s1.server_close()
+
+def test_web_version_has_no_host_and_no_shared_game():
+    g = Game(.002, log=None); s = Server(("127.0.0.1", 0), handler(g, online=True)); threading.Thread(target=s.serve_forever, daemon=True).start()
+    def ask(path, body=None, ip="9.9.9.9"):
+        r = urllib.request.Request(f"http://127.0.0.1:{s.server_port}{path}", None if body is None else json.dumps(body).encode(), {"Content-Type": "application/json", "X-Forwarded-For": ip, "Host": "localhost"})
+        try:
+            with urllib.request.urlopen(r) as x: return x.status, x.read(), x.url
+        except urllib.error.HTTPError as e: return e.code, e.read(), ""
+    try:
+        assert ask("/")[2].endswith("/solo") and ask("/play")[2].endswith("/solo") and ask("/evidence")[0] == 200
+        for p in ("/api/host", "/qr.svg", "/api/saved", "/api/decisions.csv"): assert ask(p)[0] == 404   # even when the request claims to be local
+        for p in ("/api/start", "/api/reveal", "/api/reset", "/api/remove", "/api/join"): assert ask(p, {"name": "x"})[0] == 404
+        assert 429 in [ask("/api/solo", {})[0] for _ in range(30)] and ask("/api/solo", {}, "8.8.8.8")[0] == 200 and not g.players   # one visitor can't lock out the rest
+    finally: s.shutdown(); s.server_close()

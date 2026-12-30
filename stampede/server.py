@@ -8,7 +8,7 @@ from .market import LENGTH, OUTCOMES, START, UNITS, Market, outcome, tally, wors
 
 ROOT = Path(__file__).parent.parent; WEB = Path(__file__).parent / "web"
 LOG, SAVED, RESULTS = ROOT / "decisions.csv", ROOT / "saved_game.json", ROOT / "results"
-MAX_PLAYERS, MAX_SOLO, SOLO_AGE = 150, 40, 900
+MAX_PLAYERS, MAX_SOLO, SOLO_AGE = 150, 200, 900
 PAGES = {"/play": "play.html", "/solo": "play.html", "/evidence": "evidence.html", "/common.js": "common.js", "/style.css": "style.css"}
 KINDS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
 
@@ -177,7 +177,8 @@ def evidence():
         except (OSError, ValueError): d[k] = None
     return d
 
-def handler(game, solo=None):
+def handler(game, solo=None, online=False):
+    """online: for a public web link. Only practice games and the evidence page work; there is no big screen and nobody can host."""
     solo = solo or Solo(game.tick); joins, taps = Limit(20, .5), Limit(40, 15)
     def owner(k): return solo.get(k) or game
     class H(BaseHTTPRequestHandler):
@@ -187,8 +188,10 @@ def handler(game, solo=None):
             s.send_response(code); s.send_header("Content-Type", kind); s.send_header("Content-Length", str(len(body)))
             for a, b in (("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"), ("Referrer-Policy", "no-referrer"), *extra): s.send_header(a, b)
             s.end_headers(); s.wfile.write(body)
+        def who(s):  # behind a web host every visitor arrives from the same address, so use the one it passes on (only for limits)
+            return (online and s.headers.get("X-Forwarded-For", "").split(",")[0].strip()) or s.client_address[0]
         def is_host(s):  # the big screen only works on the computer running the game
-            return ipaddress.ip_address(s.client_address[0]).is_loopback and s.headers.get("Host", "").split(":")[0] in ("127.0.0.1", "localhost")
+            return not online and ipaddress.ip_address(s.client_address[0]).is_loopback and s.headers.get("Host", "").split(":")[0] in ("127.0.0.1", "localhost")
         def guard(s, f):
             try: s.send(200, f())
             except ValueError as e: s.send(400, {"error": str(e)})
@@ -196,12 +199,14 @@ def handler(game, solo=None):
         def page(s, name): s.send(200, (WEB / name).read_bytes(), KINDS[Path(name).suffix])
         def do_GET(s):
             u = urlparse(s.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            if online and u.path in ("/", "/play"):
+                s.send_response(302); s.send_header("Location", "/solo"); s.send_header("Content-Length", "0"); return s.end_headers()
             if u.path == "/": return s.page("host.html" if s.is_host() else "play.html")
             if u.path in PAGES: return s.page(PAGES[u.path])
             if u.path == "/api/me": return s.guard(lambda: owner(q.get("k", "")).player(q.get("k", "")))
             if u.path == "/api/evidence": return s.guard(evidence)
             if u.path == "/api/lab":
-                if not taps.ok(s.client_address[0]): return s.send(429, {"error": "Slow down a little."})
+                if not taps.ok(s.who()): return s.send(429, {"error": "Slow down a little."})
                 try: share, seed = float(q["share"]), int(q["seed"]); assert 0 <= share <= 1 and 0 <= seed < 10**6
                 except (KeyError, ValueError, AssertionError): return s.send(400, {"error": "Bad request"})
                 return s.guard(lambda: lab(share, seed))
@@ -217,9 +222,9 @@ def handler(game, solo=None):
                 if not 0 <= n <= 2000 or s.headers.get("Content-Type") != "application/json": return s.send(400, {"error": "Bad request"})
                 d = json.loads(s.rfile.read(n) or b"{}"); assert isinstance(d, dict)
             except (ValueError, AssertionError): return s.send(400, {"error": "Bad request"})
-            who = s.client_address[0]; k = str(d.get("k")); host = s.is_host()
+            who = s.who(); k = str(d.get("k")); host = s.is_host()
             if s.path in ("/api/join", "/api/solo") and not host and not joins.ok(who): return s.send(429, {"error": "Too many tries. Wait a few seconds."})
-            if s.path == "/api/join": return s.guard(lambda: {"k": game.join(d.get("name", ""))})
+            if s.path == "/api/join" and not online: return s.guard(lambda: {"k": game.join(d.get("name", ""))})
             if s.path == "/api/solo": return s.guard(lambda: {"k": solo.new(d.get("name") or "You")})
             if s.path in ("/api/order", "/api/guess", "/api/next"):
                 if not taps.ok(k if k in game.players or solo.get(k) else who): return s.send(429, {"error": "Slow down a little."})
@@ -249,11 +254,13 @@ def main():
     a = argparse.ArgumentParser(description="Stampede, the shared-advice experiment")
     a.add_argument("--lan", action="store_true", help="let phones on the same network join"); a.add_argument("--port", type=int, default=8100)
     a.add_argument("--tick", type=float, default=1.0, help="seconds per step; 0.6 gives 36-second markets"); a.add_argument("--no-browser", action="store_true")
+    a.add_argument("--online", action="store_true", help="for a public web link: practice games and evidence only")
     a.add_argument("--host-ip", default=None, help="override LAN IP shown in QR code (useful if a VPN is active)"); a = a.parse_args()
     ip = a.host_ip or (lan_ip() if a.lan else "127.0.0.1")
-    g = Game(a.tick, f"http://{ip}:{a.port}/play", saved=SAVED)
-    try: srv = Server(("0.0.0.0" if a.lan else "127.0.0.1", a.port), handler(g))
+    g = Game(a.tick, f"http://{ip}:{a.port}/play", log=None if a.online else LOG, saved=None if a.online else SAVED)
+    try: srv = Server(("0.0.0.0" if a.lan or a.online else "127.0.0.1", a.port), handler(g, online=a.online))
     except OSError: raise SystemExit(f"Port {a.port} is already in use. Close the other Stampede window, or add --port {a.port + 1}.")
+    if a.online: print(f"Online version on port {a.port}: /solo and /evidence", flush=True); return srv.serve_forever()
     print(f"Big screen: http://127.0.0.1:{a.port}\nPlayers:    {g.url}" + ("" if a.lan else "   (this computer only; add --lan for phones)") + "\nKeep this window open. Press Ctrl+C to stop.", flush=True)
     if not a.no_browser: webbrowser.open(f"http://127.0.0.1:{a.port}")
     try: srv.serve_forever()

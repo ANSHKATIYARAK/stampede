@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stampede
+    runtime: python
+    plan: free
+    buildCommand: pip install segno
+    startCommand: python -m stampede.server --online --tick 0.6 --port $PORT
+    healthCheckPath: /evidence
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
