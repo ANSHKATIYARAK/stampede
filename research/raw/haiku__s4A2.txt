@@ -1,0 +1,28 @@
+```json
+[
+  {"id": 18, "action": "SELL", "confidence": 55, "reason": "Steady decline with no news; trim exposure."},
+  {"id": 22, "action": "BUY", "confidence": 60, "reason": "Consistent upward momentum with no news."},
+  {"id": 6, "action": "SELL", "confidence": 80, "reason": "Accelerating drop following bad news."},
+  {"id": 11, "action": "BUY", "confidence": 55, "reason": "Steady rise, though gains are slowing."},
+  {"id": 24, "action": "SELL", "confidence": 55, "reason": "Downtrend; last small bounce is unconvincing."},
+  {"id": 23, "action": "BUY", "confidence": 60, "reason": "Steady upward trend with no news."},
+  {"id": 3, "action": "SELL", "confidence": 60, "reason": "Bad news plus steady decline."},
+  {"id": 21, "action": "HOLD", "confidence": 50, "reason": "Choppy and recovering; no clear trend."},
+  {"id": 10, "action": "SELL", "confidence": 50, "reason": "Mild steady decline with no news."},
+  {"id": 2, "action": "SELL", "confidence": 80, "reason": "Sharp fall following bad news."},
+  {"id": 20, "action": "HOLD", "confidence": 70, "reason": "Flat with no news or clear trend."},
+  {"id": 15, "action": "HOLD", "confidence": 55, "reason": "Choppy with no clear direction."},
+  {"id": 14, "action": "BUY", "confidence": 60, "reason": "Steady upward movement with no news."},
+  {"id": 1, "action": "HOLD", "confidence": 45, "reason": "Rising despite bad news; wait for confirmation."},
+  {"id": 19, "action": "SELL", "confidence": 55, "reason": "Downtrend with no news; last tick is minor."},
+  {"id": 12, "action": "SELL", "confidence": 70, "reason": "Accelerating decline with no news."},
+  {"id": 5, "action": "SELL", "confidence": 85, "reason": "Sharp, accelerating fall after bad news."},
+  {"id": 13, "action": "HOLD", "confidence": 60, "reason": "Small dip and recovery; no clear trend."},
+  {"id": 9, "action": "HOLD", "confidence": 60, "reason": "Flat near highs with no news."},
+  {"id": 8, "action": "SELL", "confidence": 85, "reason": "Sharp fall following bad news."},
+  {"id": 17, "action": "BUY", "confidence": 65, "reason": "Steady rise with no news."},
+  {"id": 16, "action": "SELL", "confidence": 65, "reason": "Consistent decline with no news."},
+  {"id": 4, "action": "SELL", "confidence": 75, "reason": "Steady decline following bad news."},
+  {"id": 7, "action": "SELL", "confidence": 60, "reason": "Turned down after bad news."}
+]
+```

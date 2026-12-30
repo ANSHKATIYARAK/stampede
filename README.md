@@ -75,6 +75,10 @@ counted separately and left out of the percentage. "Wait" tips don't count.
 Every prompt and unedited AI answer is in `results/ai_prompts` and `results/ai_raw`. To add another AI, paste each prompt
 into a new chat, save the reply as `results/ai_raw/gemini__A1.txt` (and so on), then run `score`.
 
+## Deeper tests
+
+[research/REPORT.md](research/REPORT.md) repeats the main result on 10,000 new market pairs and tests where it weakens, with 72 new situations for the AI models. The gap was 6.7 points, close to the 6.5 above. It shrank to 1.8 points under a different price rule, so treat the direction as firmer than the size.
+
 ## Limits
 - This is a teaching model with one stock and invented settings. It shows a mechanism; it does not predict crashes.
 - Matching orders moving the price more is built in. The size of the effect, and how fast it grows, is not.

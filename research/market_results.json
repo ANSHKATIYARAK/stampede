@@ -1,0 +1,326 @@
+{
+ "1_two_versions": {
+  "different": {
+   "game": -9.8,
+   "second": -9.86,
+   "difference": 0.07,
+   "allowed": 0.09,
+   "crash_game": 1.6,
+   "crash_second": 1.9
+  },
+  "one": {
+   "game": -16.44,
+   "second": -16.51,
+   "difference": 0.07,
+   "allowed": 0.18,
+   "crash_game": 71.8,
+   "crash_second": 72.3
+  }
+ },
+ "2b_game_code_new_seeds": {
+  "n": 3000,
+  "gap": -6.65,
+  "ci": [
+   -6.81,
+   -6.49
+  ],
+  "worse": 87.9
+ },
+ "2_replication": {
+  "n": 10000,
+  "many": -9.78,
+  "one": -16.45,
+  "gap": -6.67,
+  "ci": [
+   -6.76,
+   -6.58
+  ],
+  "worse": 88.4,
+  "crash_many": 1.6,
+  "crash_one": 71.7
+ },
+ "3_nobody_follows": {
+  "n": 10000,
+  "many": -4.68,
+  "one": -4.68,
+  "gap": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "worse": 0.0,
+  "crash_many": 0.0,
+  "crash_one": 0.0
+ },
+ "3_orders_dont_move_price": {
+  "n": 10000,
+  "many": -4.68,
+  "one": -4.68,
+  "gap": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "worse": 0.0,
+  "crash_many": 0.0,
+  "crash_one": 0.0
+ },
+ "4_same_style_own_mistakes": {
+  "n": 10000,
+  "many": -9.78,
+  "one": -10.79,
+  "gap": -1.01,
+  "ci": [
+   -1.04,
+   -0.98
+  ],
+  "worse": 79.1,
+  "crash_many": 1.6,
+  "crash_one": 6.9
+ },
+ "4_own_style_shared_mistakes": {
+  "n": 10000,
+  "many": -9.78,
+  "one": -13.85,
+  "gap": -4.07,
+  "ci": [
+   -4.15,
+   -3.99
+  ],
+  "worse": 82.8,
+  "crash_many": 1.6,
+  "crash_one": 46.0
+ },
+ "6_tips_at_different_moments": {
+  "n": 10000,
+  "many": -9.62,
+  "one": -13.45,
+  "gap": -3.83,
+  "ci": [
+   -3.91,
+   -3.75
+  ],
+  "worse": 80.7,
+  "crash_many": 2.0,
+  "crash_one": 39.3
+ },
+ "6_square_root_impact": {
+  "n": 10000,
+  "many": -9.54,
+  "one": -11.37,
+  "gap": -1.83,
+  "ci": [
+   -1.91,
+   -1.75
+  ],
+  "worse": 68.3,
+  "crash_many": 0.4,
+  "crash_one": 13.4
+ },
+ "6_hold_up_to_20": {
+  "n": 10000,
+  "many": -12.08,
+  "one": -21.97,
+  "gap": -9.9,
+  "ci": [
+   -10.1,
+   -9.69
+  ],
+  "worse": 79.5,
+  "crash_many": 24.9,
+  "crash_one": 69.2
+ },
+ "6_advisers_ignore_trends": {
+  "n": 10000,
+  "many": -7.97,
+  "one": -12.88,
+  "gap": -4.91,
+  "ci": [
+   -5.0,
+   -4.84
+  ],
+  "worse": 89.2,
+  "crash_many": 0.0,
+  "crash_one": 35.8
+ },
+ "6_advisers_bet_against_trends": {
+  "n": 10000,
+  "many": -6.61,
+  "one": -11.57,
+  "gap": -4.97,
+  "ci": [
+   -5.02,
+   -4.91
+  ],
+  "worse": 98.8,
+  "crash_many": 0.0,
+  "crash_one": 11.2
+ },
+ "6_no_bad_news": {
+  "n": 10000,
+  "many": -7.84,
+  "one": -17.06,
+  "gap": -9.22,
+  "ci": [
+   -9.31,
+   -9.14
+  ],
+  "worse": 95.7,
+  "crash_many": 0.5,
+  "crash_one": 81.3
+ },
+ "6_1000_traders": {
+  "n": 1000,
+  "many": -9.02,
+  "one": -16.4,
+  "gap": -7.38,
+  "ci": [
+   -7.63,
+   -7.11
+  ],
+  "worse": 92.1,
+  "crash_many": 0.1,
+  "crash_one": 73.1
+ },
+ "5_number_of_advisers": [
+  {
+   "advisers": 1,
+   "fall": -15.96,
+   "ci": [
+    -16.04,
+    -15.88
+   ],
+   "crash": 65.2
+  },
+  {
+   "advisers": 2,
+   "fall": -13.95,
+   "ci": [
+    -14.03,
+    -13.87
+   ],
+   "crash": 43.9
+  },
+  {
+   "advisers": 3,
+   "fall": -12.89,
+   "ci": [
+    -12.97,
+    -12.81
+   ],
+   "crash": 32.6
+  },
+  {
+   "advisers": 5,
+   "fall": -11.79,
+   "ci": [
+    -11.85,
+    -11.71
+   ],
+   "crash": 20.6
+  },
+  {
+   "advisers": 8,
+   "fall": -11.02,
+   "ci": [
+    -11.08,
+    -10.96
+   ],
+   "crash": 11.9
+  },
+  {
+   "advisers": 20,
+   "fall": -10.16,
+   "ci": [
+    -10.22,
+    -10.11
+   ],
+   "crash": 4.2
+  },
+  {
+   "advisers": 40,
+   "fall": -9.8,
+   "ci": [
+    -9.85,
+    -9.76
+   ],
+   "crash": 1.9
+  }
+ ],
+ "7_random_settings": {
+  "combinations": 500,
+  "one_worse_on_average": 500,
+  "clearly_worse": 500,
+  "clearly_better": 0,
+  "gap_percentiles": {
+   "0": -14.13,
+   "5": -10.7,
+   "50": -5.33,
+   "95": -1.98,
+   "100": -0.92
+  },
+  "smallest": {
+   "settings": {
+    "impact": 0.0303,
+    "pull": 0.0774,
+    "noise": 0.0035,
+    "trend": 6.9001,
+    "spread": 0.5014,
+    "error": 0.1506,
+    "news": 0.3589,
+    "follow": 0.311,
+    "shock": -0.0447
+   },
+   "traders": 20,
+   "n": 400,
+   "many": -7.25,
+   "one": -8.17,
+   "gap": -0.92,
+   "ci": [
+    -1.14,
+    -0.67
+   ],
+   "worse": 58.5,
+   "crash_many": 0.0,
+   "crash_one": 0.0
+  },
+  "correlation_with_gap_size": {
+   "impact": 0.6,
+   "pull": -0.01,
+   "noise": 0.1,
+   "trend": 0.03,
+   "spread": 0.17,
+   "error": 0.38,
+   "news": -0.14,
+   "follow": 0.5,
+   "shock": -0.05
+  }
+ },
+ "8_other_measures": {
+  "fall_10": [
+   43.7,
+   85.1
+  ],
+  "fall_15": [
+   1.8,
+   72.2
+  ],
+  "fall_20": [
+   0.0,
+   18.9
+  ],
+  "vol": [
+   0.75,
+   1.22
+  ],
+  "rise": [
+   12.18,
+   20.08
+  ],
+  "rush": [
+   27.33,
+   44.03
+  ]
+ },
+ "seconds": 23
+}

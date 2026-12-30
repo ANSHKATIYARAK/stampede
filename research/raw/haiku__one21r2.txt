@@ -1,0 +1,1 @@
+[{"id": 21, "action": "HOLD", "confidence": 50, "reason": "Unexplained one-second jump; no news to confirm trend"}]

@@ -131,10 +131,15 @@ def test_ai_study_scoring():
     assert len(set(ai_study.prompts().values())) == 6 and ai_study.situations() == ai_study.situations()
 
 def test_server_allows_quick_restart():
-    assert Server.allow_reuse_address is True
     g = Game(log=None)
     s1 = Server(("127.0.0.1", 0), handler(g))
     port = s1.server_port
     s1.server_close()
     s2 = Server(("127.0.0.1", port), handler(g))
     s2.server_close()
+
+def test_second_game_cannot_share_the_port():
+    s1 = Server(("127.0.0.1", 0), handler(Game(log=None)))
+    try:
+        with pytest.raises(OSError): Server(("127.0.0.1", s1.server_port), handler(Game(log=None)))
+    finally: s1.server_close()

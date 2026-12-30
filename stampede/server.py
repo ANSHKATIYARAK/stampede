@@ -241,7 +241,7 @@ def lan_ip():
         except OSError: return "127.0.0.1"
 
 class Server(ThreadingHTTPServer):
-    daemon_threads = True; request_queue_size = 128; allow_reuse_address = True
+    daemon_threads = True; request_queue_size = 128; allow_reuse_address = sys.platform != "win32"  # on Windows this would let two games share one port
     def handle_error(s, request, who):  # phones drop connections all the time; that isn't an error
         if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)): super().handle_error(request, who)
 

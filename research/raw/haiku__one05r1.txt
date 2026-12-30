@@ -1,0 +1,1 @@
+[{"id": 5, "action": "SELL", "confidence": 60, "reason": "Falling prices plus bad news; reduce exposure."}]

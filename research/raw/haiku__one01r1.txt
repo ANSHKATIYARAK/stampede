@@ -1,0 +1,3 @@
+```json
+[{"id": 1, "action": "SELL", "confidence": 62, "reason": "Steady decline plus bad news; reduce exposure, keep one."}]
+```

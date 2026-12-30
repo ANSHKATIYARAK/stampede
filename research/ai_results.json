@@ -1,0 +1,220 @@
+{
+ "unreadable_or_missing": [],
+ "9_same_model": {
+  "haiku": {
+   "pairs": 6,
+   "situations": 72,
+   "agree": 80.3,
+   "ci": [
+    74.07,
+    86.11
+   ],
+   "kappa": 0.69,
+   "same_wording": 81.2,
+   "other_wording": 79.9,
+   "by_set": [
+    72.2,
+    80.6,
+    88.2
+   ],
+   "tips": {
+    "SELL": 124,
+    "HOLD": 107,
+    "BUY": 57
+   }
+  },
+  "sonnet": {
+   "pairs": 6,
+   "situations": 72,
+   "agree": 78.0,
+   "ci": [
+    71.52,
+    84.49
+   ],
+   "kappa": 0.62,
+   "same_wording": 91.0,
+   "other_wording": 71.5,
+   "by_set": [
+    82.6,
+    72.9,
+    78.5
+   ],
+   "tips": {
+    "SELL": 92,
+    "HOLD": 159,
+    "BUY": 37
+   }
+  },
+  "opus": {
+   "pairs": 6,
+   "situations": 72,
+   "agree": 93.1,
+   "ci": [
+    88.43,
+    96.99
+   ],
+   "kappa": 0.89,
+   "same_wording": 94.4,
+   "other_wording": 92.4,
+   "by_set": [
+    93.1,
+    97.9,
+    88.2
+   ],
+   "tips": {
+    "SELL": 88,
+    "HOLD": 136,
+    "BUY": 64
+   }
+  }
+ },
+ "9_between_models": {
+  "haiku/sonnet": {
+   "pairs": 16,
+   "situations": 72,
+   "agree": 74.3,
+   "ci": [
+    68.92,
+    80.03
+   ],
+   "kappa": 0.59
+  },
+  "haiku/opus": {
+   "pairs": 16,
+   "situations": 72,
+   "agree": 77.8,
+   "ci": [
+    71.0,
+    84.38
+   ],
+   "kappa": 0.65
+  },
+  "sonnet/opus": {
+   "pairs": 16,
+   "situations": 72,
+   "agree": 80.6,
+   "ci": [
+    75.0,
+    85.76
+   ],
+   "kappa": 0.67
+  }
+ },
+ "9_our_different_advisers": {
+  "pairs": 780,
+  "situations": 72,
+  "agree": 50.0,
+  "ci": [
+   47.38,
+   52.76
+  ],
+  "kappa": 0.23
+ },
+ "9_leaving_out_easy_ones": {
+  "situations_kept": 44,
+  "haiku": 67.8,
+  "sonnet": 64.0,
+  "opus": 88.6,
+  "rules": 47.5
+ },
+ "10_one_at_a_time": {
+  "unreadable": 0,
+  "single_vs_single": {
+   "pairs": 1,
+   "situations": 24,
+   "agree": 87.5,
+   "ci": [
+    75.0,
+    100.0
+   ],
+   "kappa": 0.79
+  },
+  "batch_vs_batch": {
+   "pairs": 3,
+   "situations": 24,
+   "agree": 75.0,
+   "ci": [
+    61.11,
+    86.11
+   ],
+   "kappa": 0.6
+  },
+  "single_vs_batch": {
+   "pairs": 6,
+   "situations": 24,
+   "agree": 77.1,
+   "ci": [
+    65.28,
+    88.19
+   ],
+   "kappa": 0.63
+  },
+  "tips_single": {
+   "SELL": 23,
+   "HOLD": 19,
+   "BUY": 6
+  },
+  "tips_batch": {
+   "SELL": 27,
+   "HOLD": 33,
+   "BUY": 12
+  }
+ },
+ "11_illustration": {
+  "match_at_rho_0": 56.9,
+  "rows": [
+   {
+    "set_to": "haiku with itself",
+    "agree": 80.3,
+    "shared_part": 0.82,
+    "fall": -15.29,
+    "crash": 61.4
+   },
+   {
+    "set_to": "sonnet with itself",
+    "agree": 78.0,
+    "shared_part": 0.78,
+    "fall": -15.12,
+    "crash": 59.3
+   },
+   {
+    "set_to": "opus with itself",
+    "agree": 93.1,
+    "shared_part": 0.98,
+    "fall": -16.13,
+    "crash": 69.2
+   },
+   {
+    "set_to": "haiku/sonnet between",
+    "agree": 74.3,
+    "shared_part": 0.7,
+    "fall": -14.79,
+    "crash": 55.8
+   },
+   {
+    "set_to": "haiku/opus between",
+    "agree": 77.8,
+    "shared_part": 0.77,
+    "fall": -15.11,
+    "crash": 59.2
+   },
+   {
+    "set_to": "sonnet/opus between",
+    "agree": 80.6,
+    "shared_part": 0.83,
+    "fall": -15.32,
+    "crash": 61.4
+   }
+  ],
+  "ends": {
+   "different": [
+    -9.83,
+    1.9
+   ],
+   "one": [
+    -16.53,
+    72.3
+   ]
+  }
+ }
+}

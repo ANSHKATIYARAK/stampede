@@ -1,0 +1,1 @@
+[{"id": 16, "action": "BUY", "confidence": 60, "reason": "Steady uptrend across all six prices; momentum favors buying."}]
