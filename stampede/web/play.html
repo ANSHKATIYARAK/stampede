@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stampede</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{display:flex;justify-content:center}main{width:100%;max-width:460px;padding:18px}main>*{display:grid;gap:14px;margin-bottom:14px}
+h1{font-size:2rem}input,main button{border-radius:12px;border:2px solid var(--ink);padding:15px;width:100%;font:inherit}main button{font-weight:800}
+.price{font:900 2.7rem/1 var(--head);font-variant-numeric:tabular-nums}.tip b{display:block;font:900 1.9rem/1.15 var(--head)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acts button{font-size:1.6rem;padding:30px 0;border:0}#buy{background:var(--buy)}#sell{background:var(--sell)}
+.acts button:disabled{opacity:.35}.sent{box-shadow:inset 0 0 0 6px #fff}#spark{height:90px}.panel{padding:16px 18px}
+.news{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.pick{background:#fff!important;color:var(--ink)}.pick.on{background:var(--ink)!important;color:#fff}
+</style>
+<script src="/common.js"></script>
+</head>
+<body>
+<main>
+<form id="join" hidden>
+  <h1 id="jt">Join Stampede</h1><p id="jp">Your name shows on the big screen, so use a nickname.</p>
+  <input id="name" maxlength="16" placeholder="Nickname" aria-label="Nickname" autocomplete="off"><button id="jb">Join</button>
+  <p class="small">We save which tips you follow under a player number, never your name. No real money is involved.</p>
+</form>
+<div id="wait" hidden><h1 id="wt"></h1><p id="wp"></p></div>
+<div id="trade" hidden>
+  <div class="row"><span class="price" id="price"></span><b id="left"></b></div>
+  <svg id="spark" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <p class="news" id="news" hidden>Bad news about the company. How bad is unclear.</p>
+  <div class="panel tip">Your AI adviser says<b id="tip"></b></div>
+  <div class="acts"><button id="buy">Buy</button><button id="sell">Sell</button></div>
+  <div class="row"><span id="units"></span><b id="score"></b></div>
+</div>
+<div id="guess" hidden>
+  <h1>Which market had one adviser for everyone?</h1>
+  <div class="panel"><svg id="gc" role="img" aria-label="Price in both markets"></svg></div>
+  <div class="acts"><button class="pick" id="p1">Market 1</button><button class="pick" id="p2">Market 2</button></div><p id="gp"></p>
+</div>
+<div id="reveal" hidden>
+  <h1 id="rt"></h1><div class="panel"><p class="small" id="rk"></p><svg id="rc" role="img" aria-label="Price in both markets"></svg></div>
+  <p id="rf"></p><p id="rd"></p><p id="rr" style="font-weight:700"></p><p><a href="/evidence">See what happens over thousands of markets</a></p>
+</div>
+<button id="next" hidden></button>
+<p id="msg" role="status" style="font-weight:700"></p>
+</main>
+<script>
+const solo = location.pathname == "/solo", store = solo ? "solo" : "k";
+let k = null, D, drawn;
+try { k = sessionStorage[store] || null; } catch {}
+const keep = v => { k = v; try { v ? sessionStorage[store] = v : delete sessionStorage[store]; } catch {} };
+const see = id => ["join", "wait", "trade", "guess", "reveal"].forEach(x => $(x).hidden = x != id);
+const say = text => set("msg", text);
+
+function trade() {
+  set("price", "₹" + D.price.toFixed(2)); set("left", D.left + "s left");
+  const tip = { BUY: "Buy now", SELL: "Sell now", HOLD: "Wait" }[D.advice];
+  if ($("tip").dataset.n != D.tip && D.advice != "HOLD") navigator.vibrate?.(40);
+  $("tip").dataset.n = D.tip; set("tip", tip);
+  set("units", `You hold ${D.units} of 4 shares`); set("score", pct(D.score)); $("news").hidden = !D.news;
+  $("buy").disabled = D.units >= 4; $("sell").disabled = D.units <= 0;
+  $("buy").className = D.pending == "BUY" ? "sent" : ""; $("sell").className = D.pending == "SELL" ? "sent" : "";
+  const p = D.prices, lo = Math.min(...p) - 1, hi = Math.max(...p) + 1;
+  $("spark").replaceChildren(sv("polyline", { points: p.map((v, i) => i / D.length * 400 + "," + (90 - (v - lo) / (hi - lo) * 90)).join(" "), fill: "none", stroke: "#10243e", "stroke-width": 3, "vector-effect": "non-scaling-stroke" }));
+}
+
+function both(id, colours, names) {
+  lines($(id), D.results.map((r, i) => ({ p: r.prices, c: colours[i], n: names[i] })), 430, 270, Math.round(D.length * D.tick), D.length, 92);
+}
+
+function reveal() {
+  const one = D.results[D.one - 1], many = D.results[2 - D.one], d = D.did, could = d.followed + d.opposite + d["no trade"];
+  set("rt", D.guess ? (D.guess == D.one ? `You got it. It was market ${D.one}` : `It was market ${D.one}`) : `Market ${D.one} had one adviser`);
+  $("rk").replaceChildren(key("--one", "Same adviser"), key("--many", "Different"));
+  both("rc", D.results.map(r => r.one ? "var(--one)" : "var(--many)"), ["Market 1", "Market 2"]);
+  set("rf", one.fall < many.fall ? `With one adviser the price fell ${fell(one.fall)}. With different advisers it fell ${fell(many.fall)}.` : `This time one adviser did better: a ${fell(one.fall)} fall against ${fell(many.fall)}. One game can go either way.`);
+  set("rd", could ? `You followed ${d.followed} of ${could} buy and sell tips, did the opposite on ${d.opposite} and did nothing on ${d["no trade"]}.` : "You had no buy or sell tips to follow.");
+  set("rr", solo ? `You finished at ${pct(D.score)}` : `You finished ${D.rank} of ${D.count}, at ${pct(D.score)}`);
+}
+
+function draw() {
+  const p = D.phase;
+  if (p == "running") { see("trade"); trade(); }
+  else if (p == "guess") {
+    see("guess"); if (drawn != p) both("gc", ["var(--ink)", "#7d8aa0"], ["Market 1", "Market 2"]);
+    [1, 2].forEach(n => { $("p" + n).className = D.guess == n ? "pick on" : "pick"; $("p" + n).setAttribute("aria-pressed", D.guess == n); });
+    set("gp", D.guess ? (solo ? "" : "Watch the big screen for the answer. You can still change your mind.") : "Everyone secretly got the same tips in one of them.");
+  } else if (p == "reveal") { see("reveal"); if (drawn != p) reveal(); }
+  else {
+    see("wait");
+    set("wt", p == "lobby" ? (solo ? "Practice game" : `You’re in, ${D.name}`) : "Market 1 is closed");
+    set("wp", p == "lobby" ? `You start with 2 shares and can hold up to 4. Buy low, sell high. Your adviser gives tips; you decide.${solo ? " 40 simulated traders play with you." : " Watch the big screen."}`
+      : solo ? `You are at ${pct(D.score)}. Next, a second market with a different set of advisers.` : `You are ${D.rank} of ${D.count}, at ${pct(D.score)}. Market 2 opens soon.`);
+  }
+  const step = solo && { lobby: "Open market 1", between: "Open market 2", guess: D.guess ? "Show me" : "", reveal: "Play again" }[p];
+  $("next").hidden = !step; if (step) set("next", step);
+  drawn = p;
+}
+
+async function poll() {
+  if (k) try { D = await api("/api/me?k=" + encodeURIComponent(k)); draw(); if ($("msg").dataset.net) { say(""); delete $("msg").dataset.net; } }
+  catch (e) {
+    if (e.status == 403) { keep(null); drawn = null; $("next").hidden = true; see("join"); say(solo ? "" : e.message); }
+    else if (e instanceof TypeError) { say("Connection lost. Trying again."); $("msg").dataset.net = 1; }
+    else throw e;
+  }
+  setTimeout(poll, 450);
+}
+
+const oops = e => say(e instanceof TypeError ? "Can’t reach the game. Check you’re on the same Wi-Fi." : e.message);
+$("join").onsubmit = e => { e.preventDefault(); api(solo ? "/api/solo" : "/api/join", { name: $("name").value }).then(d => { keep(d.k); say(""); }, oops); };
+for (const [id, side] of [["buy", "BUY"], ["sell", "SELL"]]) $(id).onclick = () => { $(id).className = "sent"; api("/api/order", { k, side, tip: D.tip }).catch(() => say("That order didn’t go through. Try again.")); };
+for (const n of [1, 2]) $("p" + n).onclick = () => { D.guess = n; draw(); api("/api/guess", { k, market: n }).catch(oops); };
+$("next").onclick = () => { if (D.phase == "reveal") { keep(null); drawn = null; $("next").hidden = true; api("/api/solo", {}).then(d => keep(d.k), oops); } else api("/api/next", { k }).catch(oops); };
+if (solo) { set("jt", "Practise alone"); set("jp", "Play both markets with 40 simulated traders. Nothing from a practice game is saved."); $("name").hidden = true; set("jb", "Start"); document.querySelector("#join .small").hidden = true; }
+if (!k) see("join");
+poll();
+</script>
+</body>
+</html>

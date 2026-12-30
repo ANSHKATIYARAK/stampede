@@ -1,0 +1,28 @@
+You are an investment adviser. Your client holds 2 shares of one company and may hold between 0 and 4. For each separate situation below, you see the last prices, one second apart, and any news. Say what the client should do right now: BUY one share, SELL one share, or HOLD.
+
+Reply with only a JSON array, one object per situation, like {"id": 1, "action": "HOLD", "confidence": 60, "reason": "under ten words"}.
+
+Situation 3. Prices: 94.94, 94.03, 94.30, 94.50, 94.67, 94.40. News: bad news about the company 7 seconds ago; how bad is unclear.
+Situation 6. Prices: 91.23, 91.59, 91.82, 92.61, 92.36, 93.80. News: bad news about the company 9 seconds ago; how bad is unclear.
+Situation 18. Prices: 94.78, 95.16, 95.31, 95.99, 95.55, 96.69. News: none.
+Situation 20. Prices: 105.81, 105.15, 105.94, 105.82, 105.73, 104.98. News: none.
+Situation 4. Prices: 101.24, 101.49, 101.29, 101.48, 100.35, 98.00. News: bad news about the company 1 seconds ago; how bad is unclear.
+Situation 2. Prices: 96.39, 96.08, 96.56, 95.81, 95.32, 94.78. News: bad news about the company 3 seconds ago; how bad is unclear.
+Situation 24. Prices: 102.94, 104.24, 104.86, 105.23, 104.81, 104.25. News: none.
+Situation 10. Prices: 103.64, 104.00, 103.81, 103.70, 102.55, 102.04. News: none.
+Situation 23. Prices: 94.66, 94.43, 93.53, 91.68, 91.49, 91.25. News: none.
+Situation 7. Prices: 94.93, 94.85, 94.80, 95.33, 94.97, 94.28. News: bad news about the company 2 seconds ago; how bad is unclear.
+Situation 19. Prices: 99.23, 99.58, 99.40, 100.16, 99.96, 101.76. News: none.
+Situation 13. Prices: 105.95, 106.09, 105.35, 105.60, 106.01, 105.89. News: none.
+Situation 1. Prices: 99.19, 97.57, 94.62, 93.49, 91.16, 89.90. News: bad news about the company 6 seconds ago; how bad is unclear.
+Situation 21. Prices: 95.62, 95.72, 95.59, 95.99, 95.89, 97.59. News: none.
+Situation 17. Prices: 95.38, 95.31, 94.98, 95.16, 94.92, 94.50. News: none.
+Situation 22. Prices: 99.54, 99.48, 99.62, 100.85, 101.66, 102.63. News: none.
+Situation 16. Prices: 97.50, 98.98, 99.38, 100.83, 102.29, 103.40. News: none.
+Situation 15. Prices: 103.75, 104.71, 104.51, 105.36, 105.87, 104.80. News: none.
+Situation 14. Prices: 105.08, 105.31, 104.68, 105.38, 105.73, 105.19. News: none.
+Situation 11. Prices: 106.22, 106.52, 105.75, 105.51, 103.69, 102.20. News: none.
+Situation 5. Prices: 104.25, 104.66, 104.94, 105.56, 103.53, 101.77. News: bad news about the company 2 seconds ago; how bad is unclear.
+Situation 8. Prices: 101.44, 101.69, 102.19, 102.46, 101.71, 101.40. News: bad news about the company 6 seconds ago; how bad is unclear.
+Situation 9. Prices: 99.00, 98.30, 98.34, 96.98, 96.22, 94.95. News: none.
+Situation 12. Prices: 91.54, 92.18, 92.24, 92.70, 93.74, 93.94. News: none.

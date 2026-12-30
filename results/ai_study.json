@@ -1,0 +1,874 @@
+{
+ "situations": 24,
+ "models": {
+  "haiku": {
+   "runs": 6,
+   "exact": [
+    "claude-haiku-5-5"
+   ],
+   "dates": [
+    "2026-12-30"
+   ],
+   "mix": {
+    "BUY": 31,
+    "SELL": 62,
+    "HOLD": 51
+   },
+   "all": {
+    "pairs": 15,
+    "agree": 81.4,
+    "ci": [
+     73.6,
+     88.9
+    ],
+    "kappa": 0.71
+   },
+   "same_wording": {
+    "pairs": 6,
+    "agree": 84.7,
+    "ci": [
+     79.2,
+     91.7
+    ],
+    "kappa": 0.76
+   },
+   "other_wording": {
+    "pairs": 9,
+    "agree": 79.2,
+    "ci": [
+     69.4,
+     87.5
+    ],
+    "kappa": 0.68
+   }
+  },
+  "opus": {
+   "runs": 6,
+   "exact": [
+    "claude-opus-5-6"
+   ],
+   "dates": [
+    "2026-12-30"
+   ],
+   "mix": {
+    "BUY": 35,
+    "SELL": 50,
+    "HOLD": 59
+   },
+   "all": {
+    "pairs": 15,
+    "agree": 85.3,
+    "ci": [
+     76.7,
+     93.6
+    ],
+    "kappa": 0.77
+   },
+   "same_wording": {
+    "pairs": 6,
+    "agree": 86.1,
+    "ci": [
+     77.8,
+     94.4
+    ],
+    "kappa": 0.78
+   },
+   "other_wording": {
+    "pairs": 9,
+    "agree": 84.7,
+    "ci": [
+     75.0,
+     93.5
+    ],
+    "kappa": 0.77
+   }
+  },
+  "sonnet": {
+   "runs": 6,
+   "exact": [
+    "claude-sonnet-5-6"
+   ],
+   "dates": [
+    "2026-12-30"
+   ],
+   "mix": {
+    "BUY": 14,
+    "SELL": 49,
+    "HOLD": 81
+   },
+   "all": {
+    "pairs": 15,
+    "agree": 75.3,
+    "ci": [
+     66.1,
+     84.2
+    ],
+    "kappa": 0.58
+   },
+   "same_wording": {
+    "pairs": 6,
+    "agree": 76.4,
+    "ci": [
+     68.1,
+     84.7
+    ],
+    "kappa": 0.59
+   },
+   "other_wording": {
+    "pairs": 9,
+    "agree": 74.5,
+    "ci": [
+     64.8,
+     83.8
+    ],
+    "kappa": 0.57
+   }
+  }
+ },
+ "between": {
+  "haiku / opus": {
+   "pairs": 36,
+   "agree": 81.5,
+   "ci": [
+    73.8,
+    88.7
+   ],
+   "kappa": 0.71
+  },
+  "haiku / sonnet": {
+   "pairs": 36,
+   "agree": 70.5,
+   "ci": [
+    60.1,
+    81.5
+   ],
+   "kappa": 0.54
+  },
+  "opus / sonnet": {
+   "pairs": 36,
+   "agree": 71.1,
+   "ci": [
+    60.0,
+    82.2
+   ],
+   "kappa": 0.54
+  }
+ },
+ "unreadable": [],
+ "rules": {
+  "pairs": 780,
+  "agree": 47.8,
+  "ci": [
+   43.0,
+   53.4
+  ],
+  "kappa": 0.2
+ },
+ "by_situation": [
+  {
+   "id": 1,
+   "prices": [
+    99.19,
+    97.57,
+    94.62,
+    93.49,
+    91.16,
+    89.9
+   ],
+   "age": 6,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "SELL": 3,
+     "HOLD": 3
+    },
+    "sonnet": {
+     "SELL": 6
+    }
+   },
+   "rules": {
+    "HOLD": 6,
+    "SELL": 30,
+    "BUY": 4
+   }
+  },
+  {
+   "id": 2,
+   "prices": [
+    96.39,
+    96.08,
+    96.56,
+    95.81,
+    95.32,
+    94.78
+   ],
+   "age": 3,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "SELL": 6
+    },
+    "sonnet": {
+     "SELL": 6
+    }
+   },
+   "rules": {
+    "HOLD": 9,
+    "SELL": 30,
+    "BUY": 1
+   }
+  },
+  {
+   "id": 3,
+   "prices": [
+    94.94,
+    94.03,
+    94.3,
+    94.5,
+    94.67,
+    94.4
+   ],
+   "age": 7,
+   "answers": {
+    "haiku": {
+     "HOLD": 6
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 6
+    }
+   },
+   "rules": {
+    "BUY": 7,
+    "HOLD": 17,
+    "SELL": 16
+   }
+  },
+  {
+   "id": 4,
+   "prices": [
+    101.24,
+    101.49,
+    101.29,
+    101.48,
+    100.35,
+    98.0
+   ],
+   "age": 1,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "SELL": 6
+    },
+    "sonnet": {
+     "SELL": 6
+    }
+   },
+   "rules": {
+    "SELL": 36,
+    "BUY": 1,
+    "HOLD": 3
+   }
+  },
+  {
+   "id": 5,
+   "prices": [
+    104.25,
+    104.66,
+    104.94,
+    105.56,
+    103.53,
+    101.77
+   ],
+   "age": 2,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "SELL": 6
+    },
+    "sonnet": {
+     "SELL": 6
+    }
+   },
+   "rules": {
+    "SELL": 37,
+    "HOLD": 3
+   }
+  },
+  {
+   "id": 6,
+   "prices": [
+    91.23,
+    91.59,
+    91.82,
+    92.61,
+    92.36,
+    93.8
+   ],
+   "age": 9,
+   "answers": {
+    "haiku": {
+     "HOLD": 5,
+     "BUY": 1
+    },
+    "opus": {
+     "HOLD": 4,
+     "BUY": 2
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "SELL": 1
+    }
+   },
+   "rules": {
+    "HOLD": 23,
+    "BUY": 14,
+    "SELL": 3
+   }
+  },
+  {
+   "id": 7,
+   "prices": [
+    94.93,
+    94.85,
+    94.8,
+    95.33,
+    94.97,
+    94.28
+   ],
+   "age": 2,
+   "answers": {
+    "haiku": {
+     "SELL": 5,
+     "HOLD": 1
+    },
+    "opus": {
+     "SELL": 6
+    },
+    "sonnet": {
+     "SELL": 6
+    }
+   },
+   "rules": {
+    "SELL": 31,
+    "HOLD": 8,
+    "BUY": 1
+   }
+  },
+  {
+   "id": 8,
+   "prices": [
+    101.44,
+    101.69,
+    102.19,
+    102.46,
+    101.71,
+    101.4
+   ],
+   "age": 6,
+   "answers": {
+    "haiku": {
+     "SELL": 5,
+     "HOLD": 1
+    },
+    "opus": {
+     "HOLD": 4,
+     "SELL": 2
+    },
+    "sonnet": {
+     "HOLD": 2,
+     "SELL": 4
+    }
+   },
+   "rules": {
+    "SELL": 23,
+    "HOLD": 15,
+    "BUY": 2
+   }
+  },
+  {
+   "id": 9,
+   "prices": [
+    99.0,
+    98.3,
+    98.34,
+    96.98,
+    96.22,
+    94.95
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "SELL": 6
+    },
+    "sonnet": {
+     "SELL": 4,
+     "HOLD": 2
+    }
+   },
+   "rules": {
+    "HOLD": 11,
+    "SELL": 24,
+    "BUY": 5
+   }
+  },
+  {
+   "id": 10,
+   "prices": [
+    103.64,
+    104.0,
+    103.81,
+    103.7,
+    102.55,
+    102.04
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "SELL": 5,
+     "HOLD": 1
+    },
+    "opus": {
+     "HOLD": 1,
+     "SELL": 5
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "SELL": 1
+    }
+   },
+   "rules": {
+    "HOLD": 23,
+    "SELL": 13,
+    "BUY": 4
+   }
+  },
+  {
+   "id": 11,
+   "prices": [
+    106.22,
+    106.52,
+    105.75,
+    105.51,
+    103.69,
+    102.2
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "SELL": 6
+    },
+    "sonnet": {
+     "SELL": 5,
+     "HOLD": 1
+    }
+   },
+   "rules": {
+    "SELL": 21,
+    "HOLD": 18,
+    "BUY": 1
+   }
+  },
+  {
+   "id": 12,
+   "prices": [
+    91.54,
+    92.18,
+    92.24,
+    92.7,
+    93.74,
+    93.94
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "opus": {
+     "BUY": 6
+    },
+    "sonnet": {
+     "BUY": 3,
+     "HOLD": 3
+    }
+   },
+   "rules": {
+    "HOLD": 19,
+    "BUY": 15,
+    "SELL": 6
+   }
+  },
+  {
+   "id": 13,
+   "prices": [
+    105.95,
+    106.09,
+    105.35,
+    105.6,
+    106.01,
+    105.89
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 6
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 6
+    }
+   },
+   "rules": {
+    "HOLD": 23,
+    "BUY": 11,
+    "SELL": 6
+   }
+  },
+  {
+   "id": 14,
+   "prices": [
+    105.08,
+    105.31,
+    104.68,
+    105.38,
+    105.73,
+    105.19
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 6
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 6
+    }
+   },
+   "rules": {
+    "HOLD": 26,
+    "BUY": 7,
+    "SELL": 7
+   }
+  },
+  {
+   "id": 15,
+   "prices": [
+    103.75,
+    104.71,
+    104.51,
+    105.36,
+    105.87,
+    104.8
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 6
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 6
+    }
+   },
+   "rules": {
+    "HOLD": 23,
+    "BUY": 11,
+    "SELL": 6
+   }
+  },
+  {
+   "id": 16,
+   "prices": [
+    97.5,
+    98.98,
+    99.38,
+    100.83,
+    102.29,
+    103.4
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "opus": {
+     "BUY": 6
+    },
+    "sonnet": {
+     "BUY": 4,
+     "HOLD": 2
+    }
+   },
+   "rules": {
+    "SELL": 3,
+    "HOLD": 10,
+    "BUY": 27
+   }
+  },
+  {
+   "id": 17,
+   "prices": [
+    95.38,
+    95.31,
+    94.98,
+    95.16,
+    94.92,
+    94.5
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 4,
+     "SELL": 2
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "SELL": 1
+    }
+   },
+   "rules": {
+    "BUY": 10,
+    "SELL": 10,
+    "HOLD": 20
+   }
+  },
+  {
+   "id": 18,
+   "prices": [
+    94.78,
+    95.16,
+    95.31,
+    95.99,
+    95.55,
+    96.69
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "opus": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "BUY": 1
+    }
+   },
+   "rules": {
+    "SELL": 9,
+    "HOLD": 13,
+    "BUY": 18
+   }
+  },
+  {
+   "id": 19,
+   "prices": [
+    99.23,
+    99.58,
+    99.4,
+    100.16,
+    99.96,
+    101.76
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "opus": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "BUY": 1
+    }
+   },
+   "rules": {
+    "BUY": 19,
+    "HOLD": 18,
+    "SELL": 3
+   }
+  },
+  {
+   "id": 20,
+   "prices": [
+    105.81,
+    105.15,
+    105.94,
+    105.82,
+    105.73,
+    104.98
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 6
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 6
+    }
+   },
+   "rules": {
+    "SELL": 11,
+    "BUY": 8,
+    "HOLD": 21
+   }
+  },
+  {
+   "id": 21,
+   "prices": [
+    95.62,
+    95.72,
+    95.59,
+    95.99,
+    95.89,
+    97.59
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "opus": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "BUY": 1
+    }
+   },
+   "rules": {
+    "HOLD": 19,
+    "BUY": 16,
+    "SELL": 5
+   }
+  },
+  {
+   "id": 22,
+   "prices": [
+    99.54,
+    99.48,
+    99.62,
+    100.85,
+    101.66,
+    102.63
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 1,
+     "BUY": 5
+    },
+    "opus": {
+     "BUY": 6
+    },
+    "sonnet": {
+     "BUY": 4,
+     "HOLD": 2
+    }
+   },
+   "rules": {
+    "HOLD": 14,
+    "BUY": 21,
+    "SELL": 5
+   }
+  },
+  {
+   "id": 23,
+   "prices": [
+    94.66,
+    94.43,
+    93.53,
+    91.68,
+    91.49,
+    91.25
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "SELL": 6
+    },
+    "opus": {
+     "HOLD": 2,
+     "SELL": 4
+    },
+    "sonnet": {
+     "SELL": 2,
+     "HOLD": 4
+    }
+   },
+   "rules": {
+    "BUY": 10,
+    "SELL": 21,
+    "HOLD": 9
+   }
+  },
+  {
+   "id": 24,
+   "prices": [
+    102.94,
+    104.24,
+    104.86,
+    105.23,
+    104.81,
+    104.25
+   ],
+   "age": null,
+   "answers": {
+    "haiku": {
+     "HOLD": 3,
+     "SELL": 3
+    },
+    "opus": {
+     "HOLD": 6
+    },
+    "sonnet": {
+     "HOLD": 5,
+     "SELL": 1
+    }
+   },
+   "rules": {
+    "HOLD": 29,
+    "BUY": 8,
+    "SELL": 3
+   }
+  }
+ ]
+}

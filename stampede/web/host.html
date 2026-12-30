@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stampede</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{display:flex;flex-direction:column;padding:24px 36px;gap:18px}
+h1{font-size:1.7rem}h2{font-size:clamp(1.8rem,3.4vw,3rem)}.big{font-size:clamp(2.6rem,6vw,5rem);font-variant-numeric:tabular-nums}
+main{flex:1}main>section{display:grid;gap:14px;align-content:start}
+#lobby{grid-template-columns:minmax(240px,340px) 1fr;gap:40px;align-items:center}
+#qr{width:100%;display:block;border-radius:14px;background:#fff}
+.stack{display:grid;gap:14px;align-content:start}.names{display:flex;flex-wrap:wrap;gap:4px 8px}
+.names button{background:none;color:var(--ink);padding:3px 8px;font-weight:600}.names button:hover,.names button:focus-visible{text-decoration:line-through}
+.live{display:grid;grid-template-columns:1fr 270px;gap:20px}.half{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wide{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+ol{margin:8px 0 0;padding:0;list-style:none}li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li b{font-variant-numeric:tabular-nums}
+footer{display:flex;gap:6px 24px;flex-wrap:wrap}
+@media(max-width:850px){body{padding:16px}#lobby,.live,.half,.wide{grid-template-columns:1fr}#qr{max-width:260px}}
+</style>
+<script src="/common.js"></script>
+</head>
+<body>
+<header class="row"><h1>Stampede</h1><div class="row"><span id="msg" role="status"></span><button id="again" class="quiet" hidden>New players</button><button id="go"></button></div></header>
+<main>
+<section id="lobby">
+  <img id="qr" alt="Code to join on a phone" src="/qr.svg">
+  <div class="stack">
+    <h2>Trade against the room. Your phone gets tips from an AI adviser.</h2>
+    <p id="url" style="font-weight:700;font-size:1.3rem"></p>
+    <p id="rules"></p>
+    <p id="count" style="font-weight:700"></p>
+    <div class="names" id="names"></div>
+    <p class="small">Use a nickname. Names stay on this computer and disappear when the game closes. We save only which tips were followed, under player numbers.</p>
+  </div>
+</section>
+<section id="live" hidden>
+  <div class="row"><h2 id="title"></h2><div class="big" id="price"></div></div>
+  <div class="live"><div class="panel"><svg id="chart" role="img" aria-label="Share price during this market"></svg></div><div class="panel"><h3>Leaders</h3><ol id="board"></ol></div></div>
+</section>
+<section id="guess" hidden>
+  <h2>In one of these markets, everyone secretly had the same adviser. Which one?</h2>
+  <div class="half">
+    <div class="panel"><h3 id="g1t"></h3><svg id="g1" role="img" aria-label="Market 1 price"></svg></div>
+    <div class="panel"><h3 id="g2t"></h3><svg id="g2" role="img" aria-label="Market 2 price"></svg></div>
+  </div>
+  <p id="votes" style="font-weight:700;font-size:1.3rem"></p>
+</section>
+<section id="reveal" hidden>
+  <p id="recorded" class="panel" style="font-weight:700" hidden></p>
+  <h2 id="headline"></h2>
+  <div class="wide">
+    <div class="panel"><p class="small" id="legend"></p><svg id="both" role="img" aria-label="Both price lines"></svg></div>
+    <div class="panel"><h3>What people did with their buy and sell tips</h3><svg id="did" role="img"></svg><p id="didtext" class="small"></p></div>
+  </div>
+  <div class="wide">
+    <div class="panel stack"><p id="rush"></p><p id="guessed"></p><p class="small soft">This is a simplified market. That matching orders move prices more is built into it. The advisers are simple rules, not real AI products. One game can go either way.</p></div>
+    <div class="panel" id="finalbox"><h3>Final leaders</h3><ol id="final"></ol></div>
+  </div>
+</section>
+</main>
+<footer class="small"><a href="/evidence" target="_blank">See the evidence</a><a href="/solo" target="_blank">Practise alone</a><a href="/api/decisions.csv" id="csv" hidden>Download this game's data</a><button class="quiet small" id="saved" style="padding:0" hidden>Show the last recorded game</button></footer>
+<script>
+let D, drawn, recorded = null;
+const secs = () => Math.round(D.length * D.tick);
+
+function board(id, rows) {
+  $(id).replaceChildren(...rows.map(([name, v]) => el("li", {}, el("span", {}, name), el("b", {}, pct(v)))));
+}
+
+function guess() {
+  D.results.forEach((r, i) => {
+    set(`g${i + 1}t`, `Market ${i + 1}: worst fall ${fell(r.fall)}`);
+    lines($(`g${i + 1}`), [{ p: r.prices, c: "var(--ink)", mark: r.shock }], 640, 330, secs(), D.length, 24);
+  });
+}
+
+function didBars(svg, rows) {                       // one bar per market, split by what people did
+  const parts = [["followed", "Followed", "var(--ink)", "#fff"], ["no trade", "Did nothing", "#c3ccd8", "var(--ink)"], ["opposite", "Did the opposite", "#fff", "var(--ink)"]];
+  svg.setAttribute("viewBox", "0 0 520 210"); svg.replaceChildren();
+  rows.forEach(([name, r], j) => {
+    const y = 24 + j * 82; let x = 0;
+    svg.append(sv("text", { x: 0, y: y - 8 }, `${name}: ${r.could} tips`));
+    for (const [k, , fill, ink] of parts) {
+      const w = r.could ? r.did[k] / r.could * 516 : 0, share = Math.round(100 * r.did[k] / r.could);
+      if (!w) continue;
+      svg.append(sv("rect", { x: x + 1, y, width: Math.max(1, w - 2), height: 40, rx: 4, fill, stroke: "var(--ink)", "stroke-width": k == "opposite" ? 1.5 : 0 }));
+      if (w > 46) svg.append(sv("text", { x: x + w / 2, y: y + 26, "text-anchor": "middle", style: `fill:${ink}` }, share + "%"));
+      x += w;
+    }
+  });
+  let x = 0;
+  for (const [, label, fill] of parts) { svg.append(sv("rect", { x: x + 1, y: 188, width: 16, height: 16, rx: 3, fill, stroke: "var(--ink)" }), sv("text", { x: x + 24, y: 201 }, label)); x += 60 + label.length * 8.5; }
+}
+
+function reveal() {
+  const one = D.results.find(r => r.one), many = D.results.find(r => !r.one), at = r => D.results.indexOf(r) + 1;
+  set("headline", one.fall < many.fall ? `When everyone had the same adviser, the price fell ${fell(one.fall)}. With different advisers, ${fell(many.fall)}.`
+    : `Not this time: the market with one adviser fell ${fell(one.fall)}, the one with different advisers ${fell(many.fall)}.`);
+  $("legend").replaceChildren(key("--one", `Same adviser for everyone (market ${at(one)})`), key("--many", `Everyone different (market ${at(many)})`));
+  lines($("both"), [{ p: one.prices, c: "var(--one)", n: "Same" }, { p: many.prices, c: "var(--many)", n: "Different" }], 760, 270, secs(), D.length);
+  const played = one.could || many.could;
+  $("did").style.display = played ? "" : "none";
+  if (played) didBars($("did"), [["Same adviser", one], ["Different advisers", many]]);
+  const unable = one.did.unable + many.did.unable;
+  set("didtext", played ? "The first tap while a tip is showing counts." + (unable ? ` We left out ${unable} tips that couldn't be followed, because the player had no shares left to sell or already held 4.` : "") : "Nobody played, so there is nothing to say about people.");
+  set("rush", `Most traders selling in the same second: ${one.rush} of ${one.traders} with one adviser, ${many.rush} of ${many.traders} with different ones. That count includes the 40 simulated traders.`);
+  const g = D.guesses;
+  set("guessed", g?.total ? `${g.right} of ${g.total} ${g.total == 1 ? "player" : "players"} spotted the market with one adviser.` : "");
+  $("finalbox").hidden = !D.board?.length;
+  if (D.board) board("final", D.board.slice(0, 3));
+}
+
+function draw() {
+  const p = recorded ? "reveal" : D.phase;
+  if (recorded) D = recorded;
+  $("lobby").hidden = p != "lobby"; $("live").hidden = !["running", "between"].includes(p); $("guess").hidden = p != "guess"; $("reveal").hidden = p != "reveal";
+  $("go").hidden = p == "running";
+  set("go", recorded ? "Back to the game" : { lobby: "Open market 1", between: "Open market 2", guess: "Reveal", reveal: "Play again", running: "" }[p]);
+  $("again").hidden = p != "reveal" || !!recorded; $("csv").hidden = p != "reveal" || !!recorded; $("saved").hidden = p != "lobby" || !D.saved;
+  $("recorded").hidden = !recorded;
+  if (recorded) set("recorded", `Recording of a real game played on ${recorded.when} with ${recorded.results[0].people} ${recorded.results[0].people == 1 ? "player" : "players"}. This is not live.`);
+  if (p == "lobby") {
+    set("url", D.url);
+    set("rules", `Two short markets, ${secs()} seconds each. You start with 2 shares and can hold up to 4. Finish with the most money.`);
+    set("count", D.count == 1 ? "1 player is in" : D.count + " players are in");
+    if ($("names").dataset.v != D.names.join("\n")) {
+      $("names").dataset.v = D.names.join("\n");
+      $("names").replaceChildren(...D.names.map(n => el("button", { title: "Remove this player", onclick: () => api("/api/remove", { name: n }) }, n)));
+    }
+  } else if (p == "running" || p == "between") {
+    set("title", p == "between" ? `Market 1 closed. Worst fall ${fell(D.first)}` : `Market ${D.round}: ${Math.round((D.length - D.t) * D.tick)} seconds left`);
+    set("price", "₹" + D.prices.at(-1).toFixed(2));
+    lines($("chart"), [{ p: D.prices, c: "var(--ink)", mark: D.shock }], 900, 430, secs(), D.length, 30);
+    board("board", D.board);
+  } else if (p == "guess") {
+    if (drawn != p) guess();
+    set("votes", D.count ? `Vote on your phone. ${D.guesses.total} of ${D.count} have answered.` : "");
+  } else if (drawn != p) reveal();
+  drawn = p;
+}
+
+async function poll() {
+  try {
+    const d = await api("/api/host");
+    if (!recorded) { D = d; draw(); }
+    if ($("msg").dataset.net) { set("msg", ""); delete $("msg").dataset.net; }
+  } catch (e) {
+    if (!(e instanceof TypeError)) throw e;
+    set("msg", "Lost the game. Check that the Stampede window is still open."); $("msg").dataset.net = 1;
+  } finally { setTimeout(poll, 400); }
+}
+
+$("go").onclick = async () => {
+  if (recorded) { recorded = drawn = null; return; }
+  const [path, body] = { lobby: ["/api/start", {}], between: ["/api/start", {}], guess: ["/api/reveal", {}], reveal: ["/api/reset", { keep: true }] }[D.phase];
+  try { await api(path, body); set("msg", ""); } catch (e) { set("msg", e.message); }
+};
+$("again").onclick = () => api("/api/reset", { keep: false });
+$("saved").onclick = async () => { recorded = await api("/api/saved"); drawn = null; draw(); };
+poll();
+</script>
+</body>
+</html>

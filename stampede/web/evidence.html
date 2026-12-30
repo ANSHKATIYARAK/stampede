@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stampede: the evidence</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body{padding:24px 20px 60px}main{max-width:980px;margin:0 auto;display:grid;gap:22px}main>*{min-width:0}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem);max-width:20ch}h2{font-size:1.45rem;margin-bottom:8px}.lead{max-width:66ch;font-size:1.12rem}.panel>p{max-width:70ch;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:var(--one);height:32px;margin:0}.lab{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center}
+.scroll{overflow-x:auto}.scroll svg{min-width:560px}summary{cursor:pointer;font-weight:700}details{margin-top:12px}ul{margin:0;padding-left:1.2em;max-width:70ch}li{margin-bottom:7px}
+#tipbox{position:fixed;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:7px 11px;font-size:.92rem;max-width:260px;z-index:2}
+</style>
+<script src="/common.js"></script>
+</head>
+<body>
+<main>
+<h1>What shared advice does to a market</h1>
+<p class="lead" id="lead"></p>
+
+<section class="panel">
+  <h2>Try it</h2>
+  <p>Both lines are the same market with the same traders and the same luck. Only who shares an adviser changes.</p>
+  <div class="lab"><label for="share" id="sharetext" style="font-weight:700"></label><button id="fresh">New market</button><input type="range" id="share" min="0" max="100" step="10" value="80"></div>
+  <p class="small" id="labkey" style="margin:10px 0 0"></p>
+  <svg id="lab" role="img" aria-label="Price with different advisers and with some traders sharing one"></svg>
+  <p id="labtext"></p>
+</section>
+
+<section class="panel"><h2>How far prices fell</h2><p id="histtext"></p><p class="small"><span id="histkey"></span></p><div class="scroll"><svg id="hist" role="img" aria-label="Distribution of worst falls"></svg></div>
+  <details><summary>Show as a table</summary><div class="scroll"><table id="levels"></table></div></details></section>
+
+<section class="panel"><h2>Is it just our settings?</h2><p id="robusttext"></p><div class="scroll"><svg id="robust" role="img" aria-label="Extra fall with one adviser for each changed setting"></svg></div></section>
+
+<section class="panel" id="ai"><h2>Do real AI models give the same advice?</h2><p id="aitext"></p><div class="scroll"><svg id="aichart" role="img" aria-label="How often two answers matched"></svg></div><p class="small" id="ainote"></p>
+  <details><summary>See all 24 situations and answers</summary><div class="scroll"><table id="answers"></table></div></details></section>
+
+<section class="panel"><h2>What this can and can’t tell you</h2><ul>
+  <li>It shows one mechanism: advice that matches makes people trade together. It doesn’t predict real crashes.</li>
+  <li>Matching orders moving the price more is built into the model. How big the effect gets, and how fast it grows, is not.</li>
+  <li>The advisers in the game are simple rules. The real AI test is separate and doesn’t feed the game.</li>
+  <li>The market has one stock, 40 simulated traders and invented settings. Real markets have many more ways to absorb a rush.</li>
+  <li>A room of players is not a representative sample of investors.</li></ul></section>
+</main>
+<div id="tipbox" hidden></div>
+<script>
+let S, seed = Math.floor(Math.random() * 1e5), wanted = 0;
+const NAMES = { impact: "How much orders move the price", pull: "Pull back to fair value", noise: "Random noise", trend: "How much advisers chase trends", spread: "How varied the advisers are", error: "Adviser mistakes", news: "Reaction to bad news", follow: "How often traders obey", shock: "Size of the bad news", bots: "200 traders, not 40" };
+
+function hover(node, text) {
+  node.addEventListener("pointermove", e => { $("tipbox").hidden = false; set("tipbox", text); $("tipbox").style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; $("tipbox").style.top = e.clientY + 16 + "px"; });
+  node.addEventListener("pointerleave", () => $("tipbox").hidden = true);
+  node.append(sv("title", {}, text));
+  return node;
+}
+
+async function lab() {
+  const share = $("share").value / 100, me = ++wanted, q = S?.levels.find(l => Math.abs(l.share - share) < .01);
+  set("sharetext", `${Math.round(share * 100)}% of traders use the same adviser`);
+  let d; try { d = await api(`/api/lab?share=${share}&seed=${seed}`); } catch (e) { return set("labtext", e.message); }
+  if (me != wanted) return;
+  $("labkey").replaceChildren(key("--many", "Everyone different"), key("--one", `${Math.round(share * 100)}% share one`));
+  lines($("lab"), [{ p: d[0].prices, c: "var(--many)", n: fell(d[0].fall), mark: d[0].shock }, { p: d[1].prices, c: "var(--one)", n: fell(d[1].fall) }], 900, 360, 60, 60, 80);
+  set("labtext", `Worst fall in this market: ${fell(d[0].fall)} with different advisers, ${fell(d[1].fall)} with ${Math.round(share * 100)}% sharing.` + (q ? ` Across ${S.n.toLocaleString()} markets at this level, ${q.crash}% fell 15% or more.` : ""));
+}
+
+function hist() {
+  const W = 860, H = 300, n = S.hist_one.length, top = Math.max(...S.hist_one, ...S.hist_many), used = Math.max(S.hist_one.findLastIndex(v => v), S.hist_many.findLastIndex(v => v)) + 1;
+  const bw = (W - 60) / used, y = v => 250 - v / top * 215, s = $("hist"); s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  for (let i = 0; i < used; i++) {
+    [[S.hist_many, "--many", 0, "different advisers"], [S.hist_one, "--one", 1, "one adviser"]].forEach(([h, c, j, t]) => {
+      if (h[i]) s.append(hover(sv("rect", { x: 30 + i * bw + 2 + j * (bw / 2 - 1), y: y(h[i]), width: bw / 2 - 3, height: 250 - y(h[i]), rx: 3, fill: `var(${c})` }), `${h[i]} of ${S.n} markets with ${t} fell ${i * 2} to ${i * 2 + 2}%`));
+    });
+    if (i % 2 == 0) s.append(sv("text", { x: 30 + i * bw, y: 271, "text-anchor": "middle", class: "soft" }, i * 2 + "%"));
+  }
+  s.append(sv("line", { x1: 30, x2: W - 30, y1: 250, y2: 250, stroke: "var(--soft)" }), sv("text", { x: W / 2, y: 294, "text-anchor": "middle" }, "Worst fall from the peak"));
+}
+
+function robust() {
+  const R = [...S.robust].sort((a, b) => a.diff - b.diff), H = 60 + R.length * 28, lo = -12, x = v => 420 + (v - lo) / -lo * 400, s = $("robust"); s.setAttribute("viewBox", `0 0 860 ${H}`);
+  for (const v of [-12, -9, -6, -3, 0]) s.append(sv("line", { x1: x(v), x2: x(v), y1: 8, y2: H - 46, stroke: v ? "var(--line)" : "var(--ink)" }), sv("text", { x: x(v), y: H - 26, "text-anchor": "middle", class: "soft" }, v ? Math.abs(v) + " points" : "No effect"));
+  R.forEach((r, i) => {
+    const y = 22 + i * 28, c = Object.entries(r.change), [k, v] = c[0];
+    const name = c.length > 1 ? "No bad news at all" : k == "bots" ? NAMES.bots : NAMES[k] + (v == 0 ? ": none" : Math.abs(v) > Math.abs(S.defaults[k]) ? ": 50% more" : ": 50% less");
+    s.append(sv("text", { x: 400, y: y + 5, "text-anchor": "end", style: "font-weight:400" }, name), sv("line", { x1: x(r.diff_ci[0]), x2: x(r.diff_ci[1]), y1: y, y2: y, stroke: "var(--one)", "stroke-width": 3 }),
+      hover(sv("circle", { cx: x(r.diff), cy: y, r: 7, fill: "var(--one)", stroke: "#fff", "stroke-width": 2 }), `${name}. Average fall ${fell(r.many)} with different advisers, ${fell(r.one)} with one. One was worse in ${r.worse}% of ${r.n} pairs.`));
+  });
+  s.append(sv("text", { x: x(-6), y: H - 4, "text-anchor": "middle" }, "Extra fall with one adviser"));
+}
+
+function ai(A) {
+  const nice = m => ({ haiku: "Claude Haiku 5.5", sonnet: "Claude Sonnet 5.6", opus: "Claude Opus 5.6" })[m] || m, ms = Object.entries(A.models);
+  const rows = [...ms.map(([m, v]) => [`${nice(m)}, asked again`, v.all, "var(--one)"]), ...Object.entries(A.between).filter(([, v]) => v).map(([m, v]) => [m.split(" / ").map(nice).join(" and ").replaceAll("Claude ", ""), v, "var(--one)"]), ["Our rule-based “different” advisers", A.rules, "var(--many)"]];
+  const s = $("aichart"), x = v => 330 + v * 4.7; s.setAttribute("viewBox", `0 0 860 ${rows.length * 40 + 40}`);
+  rows.forEach(([n, v, c], i) => {
+    const y = 8 + i * 40;
+    s.append(sv("text", { x: 316, y: y + 20, "text-anchor": "end", style: "font-weight:400" }, n), hover(sv("rect", { x: x(0), y, width: x(v.agree) - x(0), height: 28, rx: 4, fill: c }), `${n}: ${v.agree}% matched, ${v.pairs} pairs of answer sheets. Corrected for luck (kappa): ${v.kappa}.`),
+      sv("line", { x1: x(v.ci[0]), x2: x(v.ci[1]), y1: y + 14, y2: y + 14, stroke: "var(--ink)", "stroke-width": 2 }), sv("text", { x: x(v.ci[1]) + 8, y: y + 20 }, Math.round(v.agree) + "%"));
+  });
+  s.append(sv("text", { x: 330, y: rows.length * 40 + 28, class: "soft" }, "How often two answers to the same situation matched"));
+  const own = ms.map(([, v]) => Math.round(v.all.agree)), runs = ms.reduce((a, [, v]) => a + v.runs, 0);
+  set("aitext", `We showed ${ms.length} models ${A.situations} moments from simulated markets, several times each, in shuffled order and with two different wordings. The same model gave the same tip ${Math.min(...own)} to ${Math.max(...own)}% of the time. Our “everyone different” advisers match only ${Math.round(A.rules.agree)}% of the time.`);
+  set("ainote", `${runs} answer sheets, collected ${[...new Set(ms.flatMap(([, v]) => v.dates))].join(", ") || "by hand"}. Thin lines show 95% ranges over situations. ${ms.every(([m]) => ["haiku", "sonnet", "opus"].includes(m)) ? "All the models are from one company, Anthropic. " : ""}Each sheet covered all ${A.situations} situations in one go. The gap to our rule-based advisers depends on how varied we made them, so it isn’t a comparison with real human advisers.`);
+  const count = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k[0] + k.slice(1).toLowerCase()} ${v}`).join(", ");
+  $("answers").replaceChildren(el("tr", {}, ...["Last six prices", "News", ...ms.map(([m]) => nice(m).replace("Claude ", ""))].map(t => el("th", {}, t))),
+    ...A.by_situation.map(q => el("tr", {}, el("td", {}, q.prices.join(", ")), el("td", {}, q.age == null ? "None" : `Bad, ${q.age}s ago`), ...ms.map(([m]) => el("td", {}, count(q.answers[m]))))));
+}
+
+(async () => {
+  const d = await api("/api/evidence"); S = d.summary;
+  if (S) {
+    const m = S.main, a = S.levels[0], b = S.levels.at(-1), N = S.n.toLocaleString();
+    set("lead", `We ran ${N} simulated markets twice each. With different advisers, ${a.crash}% of them fell 15% or more. With one adviser for everyone, ${b.crash}% did.`);
+    set("histtext", `The average worst fall was ${fell(m.many)} with different advisers and ${fell(m.one)} with one. The gap is ${Math.abs(m.diff).toFixed(1)} points (95% range ${Math.abs(m.diff_ci[1]).toFixed(1)} to ${Math.abs(m.diff_ci[0]).toFixed(1)}). The same market fell further with one adviser ${m.worse}% of the time, so it can go the other way.`);
+    $("histkey").append(key("--many", "Everyone different"), key("--one", "Same adviser for everyone"));
+    $("levels").append(el("tr", {}, ...["Traders sharing one adviser", "Average worst fall", "Markets that fell 15% or more", "95% range"].map(t => el("th", {}, t))), ...S.levels.map(q => el("tr", {}, ...[Math.round(q.share * 100) + "%", fell(q.fall), q.crash + "%", `${q.crash_ci[0]} to ${q.crash_ci[1]}%`].map(t => el("td", {}, t)))));
+    const all = S.robust.every(r => r.diff_ci[1] < 0), w = S.robust.map(r => Math.round(r.worse));
+    set("robusttext", `We changed the settings ${S.robust.length} ways and ran ${S.robust[0].n} pairs of markets for each. One adviser was worse on average ${all ? "every time" : "most of the time"}, in ${Math.min(...w)} to ${Math.max(...w)}% of pairs. Lines show 95% ranges.`);
+    hist(); robust();
+  } else set("lead", "The simulation results are missing. Run: python -m stampede.experiment");
+  if (d.ai_study && Object.keys(d.ai_study.models).length) ai(d.ai_study); else $("ai").hidden = true;
+  lab();
+})();
+$("share").oninput = lab; $("fresh").onclick = () => { seed = Math.floor(Math.random() * 1e5); lab(); };
+</script>
+</body>
+</html>

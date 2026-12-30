@@ -1,0 +1,28 @@
+```json
+[
+  {"id": 1, "action": "SELL", "confidence": 70, "reason": "Steady decline plus recent bad news"},
+  {"id": 13, "action": "HOLD", "confidence": 65, "reason": "Flat range, no news"},
+  {"id": 12, "action": "HOLD", "confidence": 55, "reason": "Mild uptrend, no news"},
+  {"id": 14, "action": "HOLD", "confidence": 70, "reason": "Flat range, no news"},
+  {"id": 4, "action": "SELL", "confidence": 70, "reason": "Sharp recent drop after bad news"},
+  {"id": 2, "action": "SELL", "confidence": 65, "reason": "Steady decline after recent bad news"},
+  {"id": 18, "action": "HOLD", "confidence": 55, "reason": "Mild uptrend, no news"},
+  {"id": 6, "action": "HOLD", "confidence": 50, "reason": "Rising despite older bad news"},
+  {"id": 3, "action": "HOLD", "confidence": 50, "reason": "Flat price despite bad news"},
+  {"id": 5, "action": "SELL", "confidence": 70, "reason": "Sharp drop after fresh bad news"},
+  {"id": 20, "action": "HOLD", "confidence": 65, "reason": "Flat range, no news"},
+  {"id": 7, "action": "SELL", "confidence": 55, "reason": "Downtick after recent bad news"},
+  {"id": 21, "action": "HOLD", "confidence": 60, "reason": "Recent uptick, no news"},
+  {"id": 9, "action": "SELL", "confidence": 55, "reason": "Steady decline, no news"},
+  {"id": 10, "action": "SELL", "confidence": 50, "reason": "Recent downtrend, no news"},
+  {"id": 8, "action": "SELL", "confidence": 55, "reason": "Falling after recent bad news"},
+  {"id": 24, "action": "HOLD", "confidence": 60, "reason": "Pulled back from high, no news"},
+  {"id": 19, "action": "HOLD", "confidence": 60, "reason": "Steady uptrend, no news"},
+  {"id": 16, "action": "HOLD", "confidence": 60, "reason": "Strong uptrend, no news"},
+  {"id": 11, "action": "SELL", "confidence": 60, "reason": "Steady decline, no news"},
+  {"id": 22, "action": "HOLD", "confidence": 60, "reason": "Steady uptrend, no news"},
+  {"id": 15, "action": "HOLD", "confidence": 55, "reason": "Small pullback, no news"},
+  {"id": 23, "action": "SELL", "confidence": 65, "reason": "Steady decline, no news"},
+  {"id": 17, "action": "HOLD", "confidence": 55, "reason": "Slight drift lower, no news"}
+]
+```
