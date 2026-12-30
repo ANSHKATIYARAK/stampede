@@ -241,15 +241,17 @@ def lan_ip():
         except OSError: return "127.0.0.1"
 
 class Server(ThreadingHTTPServer):
-    daemon_threads = True; request_queue_size = 128; allow_reuse_address = False
+    daemon_threads = True; request_queue_size = 128; allow_reuse_address = True
     def handle_error(s, request, who):  # phones drop connections all the time; that isn't an error
         if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError)): super().handle_error(request, who)
 
 def main():
     a = argparse.ArgumentParser(description="Stampede, the shared-advice experiment")
     a.add_argument("--lan", action="store_true", help="let phones on the same network join"); a.add_argument("--port", type=int, default=8100)
-    a.add_argument("--tick", type=float, default=1.0, help="seconds per step; 0.6 gives 36-second markets"); a.add_argument("--no-browser", action="store_true"); a = a.parse_args()
-    g = Game(a.tick, f"http://{lan_ip() if a.lan else '127.0.0.1'}:{a.port}/play", saved=SAVED)
+    a.add_argument("--tick", type=float, default=1.0, help="seconds per step; 0.6 gives 36-second markets"); a.add_argument("--no-browser", action="store_true")
+    a.add_argument("--host-ip", default=None, help="override LAN IP shown in QR code (useful if a VPN is active)"); a = a.parse_args()
+    ip = a.host_ip or (lan_ip() if a.lan else "127.0.0.1")
+    g = Game(a.tick, f"http://{ip}:{a.port}/play", saved=SAVED)
     try: srv = Server(("0.0.0.0" if a.lan else "127.0.0.1", a.port), handler(g))
     except OSError: raise SystemExit(f"Port {a.port} is already in use. Close the other Stampede window, or add --port {a.port + 1}.")
     print(f"Big screen: http://127.0.0.1:{a.port}\nPlayers:    {g.url}" + ("" if a.lan else "   (this computer only; add --lan for phones)") + "\nKeep this window open. Press Ctrl+C to stop.", flush=True)

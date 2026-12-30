@@ -43,7 +43,7 @@ The full script is in the speaker notes of the slides. Fill in the [brackets] on
 
 **Didn't you build in the answer?** Partly. Orders that match move prices more, by design. How large the effect is, how fast it grows with sharing, and whether people follow tips are not things we typed in. We changed our settings 22 ways, and the shared adviser was worse on average each time.
 
-**Do real AI assistants give the same advice?** Often, in our small test. We gave three Claude models the same 24 market moments, six times each. The same model repeated its own tip 75-85% of the time, against 48% for our "everyone different" advisers. It is one company's models and 24 situations, so it's a first look, not proof. All the raw answers are in the project.
+**Do real AI assistants give the same advice?** Often, in our small test. We gave four models across two companies — three Claude models (Anthropic) and Google Gemini — the same 24 market moments, six times each. The same model repeated its own tip 75-92% of the time, and even across companies Gemini matched Claude Opus and Haiku 85% of the time, against 48% for our "everyone different" advisers. It is still 24 simulated situations, so it's a first look, not proof. All the raw answers are in the project.
 
 **Isn't this just herd behaviour, which is well known?** Herding is well studied. What we add is a live experiment that isolates one cause, a shared adviser, and lets people feel it.
 

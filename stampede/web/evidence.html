@@ -89,7 +89,7 @@ function robust() {
 }
 
 function ai(A) {
-  const nice = m => ({ haiku: "Claude Haiku 5.5", sonnet: "Claude Sonnet 5.6", opus: "Claude Opus 5.6" })[m] || m, ms = Object.entries(A.models);
+  const nice = m => ({ haiku: "Claude Haiku 5.5", sonnet: "Claude Sonnet 5.6", opus: "Claude Opus 5.6", gemini: "Google Gemini" })[m] || m, ms = Object.entries(A.models);
   const rows = [...ms.map(([m, v]) => [`${nice(m)}, asked again`, v.all, "var(--one)"]), ...Object.entries(A.between).filter(([, v]) => v).map(([m, v]) => [m.split(" / ").map(nice).join(" and ").replaceAll("Claude ", ""), v, "var(--one)"]), ["Our rule-based “different” advisers", A.rules, "var(--many)"]];
   const s = $("aichart"), x = v => 330 + v * 4.7; s.setAttribute("viewBox", `0 0 860 ${rows.length * 40 + 40}`);
   rows.forEach(([n, v, c], i) => {

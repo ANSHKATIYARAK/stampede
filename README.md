@@ -39,8 +39,9 @@ The average gap is 6.5 points (95% range 6.2 to 6.8). The same market fell furth
 single game can go the other way. We changed the settings 22 ways. One adviser was worse on average every time, in
 75-94% of pairs.
 
-**With real AI models:** we gave Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6 the same 24 market moments, six times each.
-The same model repeated its own tip 75-85% of the time, and two different models matched 71-82% of the time. Our
+**With real AI models:** we gave four models across two companies — Claude Haiku 5.5, Sonnet 5.6, Opus 5.6 (Anthropic)
+and Google Gemini — the same 24 market moments, six times each. The same model repeated its own tip 75-92% of the time,
+and two different models matched 68-85% of the time (including 85% between Google Gemini and Claude Opus/Haiku). Our
 rule-based "different" advisers match 48% of the time.
 
 ## How it works
@@ -78,7 +79,7 @@ into a new chat, save the reply as `results/ai_raw/gemini__A1.txt` (and so on), 
 - This is a teaching model with one stock and invented settings. It shows a mechanism; it does not predict crashes.
 - Matching orders moving the price more is built in. The size of the effect, and how fast it grows, is not.
 - The game's advisers are simple rules, not AI products. The real-AI test is separate and does not feed the game.
-- That test covers three models from one company and 24 situations. Each answer sheet covered all 24 at once. The 48% comparison
+- That test covers four models from two companies (Anthropic and Google) and 24 situations. Each answer sheet covered all 24 at once. The 48% comparison
   depends on how varied we made our own advisers; it says nothing about human advisers.
 - A room of players is not a representative sample.
 
@@ -87,4 +88,4 @@ Names stay in memory on the host computer and are gone when the game closes. `de
 numbers. `saved_game.json` keeps the last game's prices and totals for replay. No accounts, no real money, nothing sent online.
 
 ## AI assistance
-Built with Claude (Anthropic): code, tests, text and design. The AI answers in `results/ai_raw` were collected through Claude Code.
+Built with Claude (Anthropic) and audited/extended with Google Antigravity (Gemini): code, tests, text and design. The AI answers in `results/ai_raw` were collected through Claude Code (Anthropic) and Antigravity (Google Gemini).

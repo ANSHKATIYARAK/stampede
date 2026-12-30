@@ -129,3 +129,12 @@ def test_ai_study_scoring():
     good = "Sure!\n" + json.dumps([dict(id=i + 1, action="hold") for i in range(24)]); assert ai_study.parse(good) == ["HOLD"] * 24
     assert ai_study.parse(good.replace('"id": 3,', '"id": 4,')) is None and ai_study.parse("no idea") is None
     assert len(set(ai_study.prompts().values())) == 6 and ai_study.situations() == ai_study.situations()
+
+def test_server_allows_quick_restart():
+    assert Server.allow_reuse_address is True
+    g = Game(log=None)
+    s1 = Server(("127.0.0.1", 0), handler(g))
+    port = s1.server_port
+    s1.server_close()
+    s2 = Server(("127.0.0.1", port), handler(g))
+    s2.server_close()

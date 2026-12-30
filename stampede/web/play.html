@@ -46,15 +46,15 @@ h1{font-size:2rem}input,main button{border-radius:12px;border:2px solid var(--in
 <script>
 const solo = location.pathname == "/solo", store = solo ? "solo" : "k";
 let k = null, D, drawn;
-try { k = sessionStorage[store] || null; } catch {}
-const keep = v => { k = v; try { v ? sessionStorage[store] = v : delete sessionStorage[store]; } catch {} };
+try { k = localStorage[store] || null; } catch {}
+const keep = v => { k = v; try { v ? localStorage[store] = v : delete localStorage[store]; } catch {} };
 const see = id => ["join", "wait", "trade", "guess", "reveal"].forEach(x => $(x).hidden = x != id);
 const say = text => set("msg", text);
 
 function trade() {
   set("price", "₹" + D.price.toFixed(2)); set("left", D.left + "s left");
   const tip = { BUY: "Buy now", SELL: "Sell now", HOLD: "Wait" }[D.advice];
-  if ($("tip").dataset.n != D.tip && D.advice != "HOLD") navigator.vibrate?.(40);
+  if ($("tip").dataset.n != D.tip && D.advice != "HOLD" && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate?.(40);
   $("tip").dataset.n = D.tip; set("tip", tip);
   set("units", `You hold ${D.units} of 4 shares`); set("score", pct(D.score)); $("news").hidden = !D.news;
   $("buy").disabled = D.units >= 4; $("sell").disabled = D.units <= 0;
