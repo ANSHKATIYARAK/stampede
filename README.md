@@ -1,5 +1,7 @@
 # Stampede: the shared-advice experiment
 
+**[Play it now](https://stampede-5zop.onrender.com)** (it can take a minute to wake up), [watch the demo](submission/stampede_demo.mp4) or [see the slides](submission/stampede_slides.pdf).
+
 What happens when everyone in a market asks the same AI what to do with their money?
 
 Players join on their phones and trade one stock through two one-minute markets, with tips from an "AI adviser".

@@ -12,6 +12,7 @@ Copy each part into the matching box on the hackmas portal.
 | Field | Link |
 |---|---|
 | Code | https://github.com/ANSHKATIYARAK/stampede |
+| Live demo | https://stampede-5zop.onrender.com (can take a minute to wake up) |
 | Video | [stampede_demo.mp4](stampede_demo.mp4) (1 minute 44 seconds, recorded with automated players) |
 | Slides | [stampede_slides.pdf](stampede_slides.pdf) |
 
