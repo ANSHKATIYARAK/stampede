@@ -12,6 +12,8 @@ h1{font-size:2rem}input,main button{border-radius:12px;border:2px solid var(--in
 .acts button:disabled{opacity:.35}.sent{box-shadow:inset 0 0 0 6px #fff}#spark{height:90px}.panel{padding:16px 18px}
 .news{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
 .pick{background:#fff!important;color:var(--ink)}.pick.on{background:var(--ink)!important;color:#fff}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px 16px;align-items:start}.proof div{display:grid;gap:3px}.proof b{font:900 1.35rem/1.05 var(--head);font-variant-numeric:tabular-nums;color:var(--one);white-space:nowrap}.proof span{font-size:.78rem;line-height:1.25;color:var(--soft)}
+.secbtn{display:block;text-align:center;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:13px 16px;font-weight:800;text-decoration:none}
 </style>
 <script src="/common.js"></script>
 </head>
@@ -111,7 +113,18 @@ $("join").onsubmit = e => { e.preventDefault(); api(solo ? "/api/solo" : "/api/j
 for (const [id, side] of [["buy", "BUY"], ["sell", "SELL"]]) $(id).onclick = () => { $(id).className = "sent"; api("/api/order", { k, side, tip: D.tip }).catch(() => say("That order didn’t go through. Try again.")); };
 for (const n of [1, 2]) $("p" + n).onclick = () => { D.guess = n; draw(); api("/api/guess", { k, market: n }).catch(oops); };
 $("next").onclick = () => { if (D.phase == "reveal") { keep(null); drawn = null; $("next").hidden = true; api("/api/solo", {}).then(d => keep(d.k), oops); } else api("/api/next", { k }).catch(oops); };
-if (solo) { set("jt", "Play Stampede alone"); set("jp", "Trade two short markets with tips from an AI adviser. In one of them, everyone secretly gets the same tips. Can you tell which? You play with 40 simulated traders, and nothing is saved."); $("join").append(el("p", {}, el("a", { href: "/evidence", textContent: "Or go straight to the evidence" }))); $("name").hidden = true; set("jb", "Start"); document.querySelector("#join .small").hidden = true; }
+if (solo) {
+  set("jt", "Play Stampede alone");
+  set("jp", "Trade two short markets with tips from an AI adviser. In one of them, everyone secretly gets the same tips. Can you tell which? You play with 40 simulated traders, and nothing is saved.");
+  const proof = el("div", { className: "panel proof", "aria-label": "Key findings" },
+    el("div", {}, el("b", {}, "70.2%"), el("span", {}, "≥15% crashes (vs 1.7% diverse)")),
+    el("div", {}, el("b", {}, "75–92%"), el("span", {}, "same-model repeat (Claude + Gemini)")),
+    el("div", {}, el("b", {}, "85%"), el("span", {}, "cross-company match vs 48% base"))
+  );
+  $("join").insertBefore(proof, $("jb"));
+  $("join").append(el("a", { href: "/evidence", className: "secbtn", textContent: "Explore interactive evidence →" }));
+  $("name").hidden = true; set("jb", "Start 60-second market experiment"); document.querySelector("#join .small").hidden = true;
+}
 if (!k) see("join");
 poll();
 </script>
