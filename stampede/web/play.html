@@ -119,7 +119,7 @@ if (solo) {
   const proof = el("div", { className: "panel proof", "aria-label": "Key findings" },
     el("div", {}, el("b", {}, "70.2%"), el("span", {}, "≥15% crashes (vs 1.7% diverse)")),
     el("div", {}, el("b", {}, "75–92%"), el("span", {}, "same-model repeat (Claude + Gemini)")),
-    el("div", {}, el("b", {}, "85%"), el("span", {}, "cross-company match vs 48% base"))
+    el("div", {}, el("b", {}, "68–85%"), el("span", {}, "cross-company match vs 48% base"))
   );
   $("join").insertBefore(proof, $("jb"));
   $("join").append(el("a", { href: "/evidence", className: "secbtn", textContent: "Explore interactive evidence →" }));
